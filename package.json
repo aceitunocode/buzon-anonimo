@@ -1,0 +1,15 @@
+{
+  "name": "buzon-anonimo",
+  "version": "0.0.1",
+  "description": "Un buzón anónimo muy sencillo a través del cual el host puede recibir mensajes",
+  "license": "MIT",
+  "author": "Pablo Muñoz Aceituno",
+  "type": "commonjs",
+  "main": "servidor.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
