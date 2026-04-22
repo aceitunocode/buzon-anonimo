@@ -106,7 +106,7 @@ app.post("/submit", (req, res) => {
         const nombre = `${id}.txt`;
         const ruta = path.join(CARPETA_MENSAJES, nombre);
 
-        fs.writeFileSync(ruta, mensaje, "utf8");
+        fs.writeFileSync(ruta, mensaje + "\n", "utf8");
 
         res.send(`
             <html>
