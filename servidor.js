@@ -3,15 +3,19 @@ const fs = require("fs");
 const path = require("path");
 
 const app = express();
-const PUERTO = 3000;
 
 // CONFIGURACIÓN
-const CARPETA_MENSAJES = "./mensajes";
+const config = require("./config.json")
+
+const PUERTO = config.puerto || 3000;
+
+const CARPETA_MENSAJES = config.buzon;
 const CONTADOR = CARPETA_MENSAJES + "/contador.txt";
 
-const MAX_ARCHIVOS = 100;
-const MAX_TAMAÑO_CARPETA = 500 * 1024; // 500 KB
-const MAX_TAMAÑO_MENSAJE = 5 * 1024; // 5 KB
+const MAX_ARCHIVOS = config.limites.MAX_ARCHIVOS;
+const MAX_TAMAÑO_CARPETA = config.limites.MAX_TAMAÑO_CARPETA * 1024;
+const MAX_TAMAÑO_MENSAJE = config.limites.MAX_TAMAÑO_MENSAJE * 1024;
+
 
 app.use(express.urlencoded({ extended: false }));
 
@@ -119,5 +123,5 @@ app.post("/submit", (req, res) => {
 });
 
 app.listen(PUERTO, () => {
-    console.log(`Servidor corriendo en http://localhost:${PUERTO}`);
+    console.log(`Servidor abierto en el puerto ${PUERTO}`);
 });

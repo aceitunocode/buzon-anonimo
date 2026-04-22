@@ -2,3 +2,5 @@ node_modules/
 mensajes/
 
 package-lock.json
+
+config.json

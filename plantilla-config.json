@@ -1,0 +1,9 @@
+{
+    "puerto": 3000,
+    "limites": {
+        "MAX_ARCHIVOS": 100,
+        "MAX_TAMAÑO_CARPETA": 500,
+        "MAX_TAMAÑO_MENSAJE": 5
+    },
+    "buzon": "./mensajes"
+}
